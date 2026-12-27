@@ -1,0 +1,10 @@
+{
+  "raw_file": "data/gst/legal_knowledge/raw/SRC-CGST-ACT-2017-indiacode.html",
+  "raw_sha256": "8940c46598cfde67010c2c2a292339340c6a008245b0217220b5ca2c08239b1f",
+  "raw_bytes": 6818,
+  "extraction_status": "js_spa_shell_only_no_statute_body_text — manual browser export to PDF still required",
+  "review_status": "pending_expert_review",
+  "visible_text_chars": 10,
+  "visible_text_excerpt": "India Code",
+  "warning": "NOT authoritative legal text — see extraction_status. Do NOT ingest into legal RAG corpus."
+}

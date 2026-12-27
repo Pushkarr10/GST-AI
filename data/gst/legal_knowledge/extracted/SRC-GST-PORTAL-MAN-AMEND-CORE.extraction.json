@@ -1,0 +1,10 @@
+{
+  "raw_file": "data/gst/legal_knowledge/raw/SRC-GST-PORTAL-MAN-AMEND-CORE.html",
+  "raw_sha256": "8de137548ac3b36a5d28dfd6a9819c830d4e9b5cb850cfee2e2af69273b5ed23",
+  "raw_bytes": 33174,
+  "extraction_status": "js_spa_shell_only_no_tutorial_body_text — manual browser export to PDF still required",
+  "review_status": "pending_expert_review",
+  "visible_text_chars": 47,
+  "visible_text_excerpt": "Goods and Services Tax Goods and Services Tax %",
+  "warning": "NOT authoritative legal text — see extraction_status. Do NOT ingest into legal RAG corpus."
+}

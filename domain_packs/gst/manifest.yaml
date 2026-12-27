@@ -1,0 +1,139 @@
+domain_id: gst
+display_name: "GST Registration Compliance — Maharashtra APoB"
+version: "0.2.0"
+jurisdiction: "IN-MH"
+status: "active"
+description: >
+  GST domain pack for adding one new warehouse in Maharashtra as an Additional
+  Place of Business (APoB) under an existing active regular Maharashtra GSTIN.
+  Generates MOCK review and human handoff packs only — never submits to the GST Portal.
+  All post-2025/2026 legal rules referencing undownloaded Gazette PDFs remain
+  pending_expert_review.
+supported_languages:
+  - en
+  - mr
+  - mr-en
+knowledge_sources:
+  - source_key: SRC-CGST-ACT-2017-S28
+    title: "CGST Act 2017 — Section 28 (Amendment of Registration)"
+    authority: "Parliament of India / India Code"
+    status: "pending_expert_review"
+  - source_key: SRC-CBIC-NOTIF-05-2026-CT
+    title: "Notification No. 05/2026-Central Tax (CGST Amendment Rules 2026)"
+    authority: "CBIC"
+    status: "pending_expert_review"
+  - source_key: SRC-GSTN-ADV-686-2026
+    title: "GSTN Advisory No. 686 (REG-14 / Rule 19 Amendment Process)"
+    authority: "GSTN"
+    status: "pending_expert_review"
+  - source_key: SRC-CBIC-INSTR-03-2025-GST
+    title: "CBIC Instruction No. 03/2025-GST (Registration Premises Proof)"
+    authority: "CBIC"
+    status: "machine_researched"
+  - source_key: SRC-CBIC-NOTIF-18-2025-CT
+    title: "Notification No. 18/2025-Central Tax (Rule 9A & Rule 14A)"
+    authority: "CBIC"
+    status: "machine_researched"
+required_documents:
+  - doc_type: gst_certificate
+    label: "Existing GST Registration Certificate (REG-06)"
+    required: false
+    description: "Recommended to verify active status, legal name, PPoB, and existing APoBs."
+    accepted_formats: [".pdf", ".png", ".jpg"]
+  - doc_type: ownership_evidence
+    label: "Property Ownership / Utility Proof"
+    required: true
+    description: "Sale deed, property tax receipt, municipal Khata, or electricity bill (provisional hypothesis)."
+    accepted_formats: [".pdf", ".png", ".jpg"]
+  - doc_type: registered_lease
+    label: "Registered Lease / Rent Agreement"
+    required: false
+    description: "Required when possession_type is registered_lease (provisional hypothesis)."
+    accepted_formats: [".pdf", ".png", ".jpg"]
+  - doc_type: consent_letter
+    label: "Owner Consent Letter / NOC"
+    required: false
+    description: "Required when possession_type is consent (provisional hypothesis)."
+    accepted_formats: [".pdf", ".png", ".jpg"]
+rules:
+  - rule_id: GST-REG-001
+    name: "Active Regular Registration Check"
+    description: "Requires active regular taxpayer registration."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-REG-002
+    name: "Special Regime Exclusion (SEZ / Rule 14A / Rule 14B)"
+    description: "Hands off SEZ, Rule 14A, and Rule 14B cases."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-STA-001
+    name: "Maharashtra GSTIN Prefix Check (27)"
+    description: "Requires GSTIN state code 27."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-STA-002
+    name: "Warehouse State Verification"
+    description: "Verifies warehouse state independently (never from PIN alone)."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-LOC-001
+    name: "Principal Place Replacement Exclusion"
+    description: "Hands off PPoB changes (separate approval pathway)."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-LOC-002
+    name: "Duplicate APoB / PPoB Check"
+    description: "Detects duplicate already-registered locations."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-CON-001
+    name: "Unresolved Fact Conflict Guard"
+    description: "Hands off any unresolved cross-source conflict."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-ADD-001
+    name: "Warehouse Address Completeness"
+    description: "Requests missing granular address fields."
+    severity: "warning"
+    implemented: true
+  - rule_id: GST-ADD-002
+    name: "Cross-Document Address Consistency"
+    description: "Compares spoken/input address against documents field-by-field."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-PRM-001
+    name: "Possession Type & Coworking Check"
+    description: "Clarifies unclear possession; hands off coworking/sub-lease."
+    severity: "warning"
+    implemented: true
+  - rule_id: GST-PRM-002
+    name: "Lease Validity Window"
+    description: "Hands off expired leases; clarifies future-dated or missing lease dates."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-PRM-003
+    name: "Owner / Lessor Identity Consistency"
+    description: "Hands off mismatched owner/lessor names across documents."
+    severity: "blocking"
+    implemented: true
+  - rule_id: GST-PRM-004
+    name: "Supporting Premises Evidence Checklist"
+    description: "Checks documents against provisional versioned matrix."
+    severity: "warning"
+    implemented: true
+  - rule_id: GST-TIM-001
+    name: "15-Day Amendment Timeline Check (Pending Expert Review)"
+    description: "Flags >15 day delay for human review; never auto-invalidates."
+    severity: "warning"
+    implemented: true
+outputs:
+  - output_id: gst_review_pack
+    name: "GST Review Pack (MOCK — NOT FILED)"
+    output_format: "json+markdown"
+    description: "Structured mock review pack with checklist, citations, and mock REG-14 draft."
+    implemented: true
+  - output_id: gst_human_handoff_pack
+    name: "GST Human Handoff Pack (MOCK — NOT FILED)"
+    output_format: "json+markdown"
+    description: "Structured practitioner handoff pack listing conflicts, triggering rules, and open questions."
+    implemented: true

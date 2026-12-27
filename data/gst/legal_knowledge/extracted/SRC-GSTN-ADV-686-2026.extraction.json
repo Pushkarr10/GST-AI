@@ -1,0 +1,10 @@
+{
+  "raw_file": "data/gst/legal_knowledge/raw/SRC-GSTN-ADV-686-2026.html",
+  "raw_sha256": "60fb94c5abb77ff85b1850ad4d6003fadb80450b722e96b1baa134eac5c4f64b",
+  "raw_bytes": 7825,
+  "extraction_status": "js_spa_shell_only_no_advisory_body_text — manual browser export to PDF still required",
+  "review_status": "pending_expert_review",
+  "visible_text_chars": 85,
+  "visible_text_excerpt": "Goods & Services Tax (GST) | News and Updates Please enable javascript Loading... Top",
+  "warning": "NOT authoritative legal text — see extraction_status. Do NOT ingest into legal RAG corpus."
+}

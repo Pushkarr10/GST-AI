@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Goods & Services Tax (GST) | News and Updates</title>
+<base href="/services/">
+<link rel="icon" href="//www.gst.gov.in/favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<link rel="stylesheet" href="//static.gst.gov.in/uiassets/css/fwk/fa-bootstrap1.2.css">
+<link rel="stylesheet" href="//static.gst.gov.in/uiassets/css/app1.1.css" title="app-css"/>
+<link rel="stylesheet" href="//static.gst.gov.in/uiassets/css/fwk/datepicker1.0.css">
+<link rel="stylesheet" href="//static.gst.gov.in/uiassets/css/fwk/fullcalendar.min.css">
+<link rel="stylesheet" href="//static.gst.gov.in/uiassets/css/fwk/ng-table.min.css">
+<noscript>
+Please enable javascript
+<meta http-equiv="refresh" content="0; url=//www.gst.gov.in/error/nojs" />
+</noscript>
+</head>
+<body>
+<div data-ng-controller="headerCtrl">
+<ng-include src="'/pages/common/header.html'"></ng-include>
+<ng-include src="'/pages/common/menu.html'"></ng-include>
+</div>
+<div class="content-wrapper">
+<div class="dimmer-holder" style="display:block">
+<div id="dimmer"></div>
+</div>
+<div class="container ng-cloak">
+<div class="mypage">
+<div class="row" data-ng-controller="transctrl" data-ng-init="init('services')">
+<div class="col-xs-10">
+<div data-breadcrumb data-path="//www.gst.gov.in/" data-name="{{trans.BRED_HOME || 'Home'}}"></div>
+</div>
+</div>
+<div class="content-pane">
+<style>
+.content-pane{
+border: 1px solid #8a9bb8;
+background-color: #fff;
+padding: 2.4rem 4.5rem 2.6rem 2.8rem;
+border-radius: 8px;
+margin-bottom: 25px;
+text-align: justify;
+}
+</style>
+<div class="advisory-content-pane" data-ng-controller="advisories" data-ng-init="readNews()">
+<div id="pdf-content" style="text-align: justify;" ng-repeat="news in news1">
+<div class="row">
+<div class="col-xs-12" >
+<strong style="font-size: 18px;line-height: 2.3;" data-ng-bind="news.title" ></strong>
+<p data-ng-bind="news.date"></p>
+</div>
+</div>
+<div class="row" style="text-align: justify;">
+<div class="col-xs-12">
+<p data-ng-bind-html="news.content | to_trusted"></p>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-xs-12">
+<div class="pull-right">
+<a class="btn btn-default" data-ng-click="goBack()" ><span data-ng-bind="'BACK'"></span></a>
+<!-- <a class="btn btn-primary" data-ng-click="viewAll()"><span data-ng-bind="'VIEW ALL'"></span></a> -->
+<a class="btn btn-primary" data-ng-click="downloadpdf()"><span data-ng-bind="'PRINT'"></span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="ng-cloak" ng-controller = "footerCtrl">
+<div class="expbtn">
+<i ng-click="fexpand()" ng-class="{'fa-angle-up': expanded, 'fa-angle-down': !expanded}" class="fa"
+title="Expand/Collapse Footer"></i>
+</div>
+<div class="ifooter " id="demo">
+<ng-include src="'/pages/common/footer.html'">Loading...</ng-include>
+</div>
+</footer>
+<div title="Scroll to Top" class="back-to-top">
+<i class="fa fa-angle-up"></i>
+<p>Top</p>
+</div> <script src="//static.gst.gov.in/uiassets/javascripts/fwk/script.min.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/uiscriptsupgrd.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/datepicker.min.1.4.js"></script>
+<script src="//static.gst.gov.in/uiassets/js/common/common1.3.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/angular-all1.0.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/ng-table.min.js"></script>
+<script src="//static.gst.gov.in/uiassets/js/fwk/fullcalendar.min.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/pdfmake.min.1.1.js"></script>
+<script src="//static.gst.gov.in/uiassets/javascripts/fwk/vfs_fonts.1.1.js"></script>
+<script data-require="angular-ui-bootstrap@0.3.0" data-semver="0.3.0" src="//static.gst.gov.in/uiassets/javascripts/fwk/ui.bootstrap.js"></script>
+<script>
+var server_urls = {
+"GST_CONTENT_R1_URL": "//www.gst.gov.in",
+"GST_SERVICES_R1_URL": "//services.gst.gov.in",
+"SERVICES_STATIC_URL" : "//static.gst.gov.in",
+"GST_REGISTRATION_R1_URL": "//reg.gst.gov.in",
+"GST_TUTORIAL_R1_URL": "//tutorial.gst.gov.in",
+"GST_STATIC_R1_URL": "//static.gst.gov.in",
+"GST_PAYMENTS_R1_URL": "//payment.gst.gov.in",
+"GST_STATEMENTS_R1_URL": "//statement.gst.gov.in",
+"GST_RETURNS_R1_URL": "//return.gst.gov.in",
+"GST_REFUNDS_R1_URL" : "//refund.gst.gov.in",
+"REFUNDS_STATIC_URL" : "//refundstatic.gst.gov.in",
+"GST_NEWRET_STATIC_URL": "//dashret.gst.gov.in",
+"NEW_RETURNS_DASHBOARD": "dashboard.gst.gov.in",
+"LAST_UPDATED_DATE": "12-12-2026",
+"NAV_COMPONENT": "advisories",
+"GST_CC_R1_URL" : "//prodcc.gst.gov.in",
+"GST_USRMSTRS_URL" : "//usermaster.gst.gov.in",
+"GST_SRM_R1_URL" : "//srm.gst.gov.in",
+"GST_PUBLICSERVICES_R1_URL" : "//publicservices.gst.gov.in/publicservices",
+"GST_EINVOICE_URL" : "//einvoice.gst.gov.in",
+"ENABLE_EINVOICE_DASHBOARD" : "True",
+"GST_CC_R1_URL" : "//prodcc.gst.gov.in",
+"IMS_LIVE_DT":"102024",
+"IMSDASH_LIVE_DT":"2024-10-15",
+"ENABLE_MANAGE_API_ACCESS_TRANSITION_DASHBORAD" : "FALSE"
+}
+$().setServers(server_urls);
+$().setConstant('IMS_LIVE_DT', "102024");
+$().setConstant('IMSDASH_LIVE_DT', "2024-10-15");
+$script('//static.gst.gov.in/uiassets/js/services/forouter1.8.js', 'forouter', function() {
+$script('//static.gst.gov.in/uiassets/js/common/directives2.0.js', 'directives', function() {
+$script('//static.gst.gov.in/uiassets/js/services/loginCtrl1.3.js', 'loginCtrl', function() {
+$script('//static.gst.gov.in/uiassets/js/services/trackArnpre1.0.js', 'trackArnCtrl', function() {
+$script('//static.gst.gov.in/uiassets/js/services/forgotCtrl1.1.js', 'forgotCtrl', function() {
+$script('//static.gst.gov.in/uiassets/js/services/createuserCtrl1.0.js', 'migratedDealerCtrl', function() {
+$script('//static.gst.gov.in/uiassets/js/services/mysavedappctrl1.2.js', 'loginCtrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/authCtrl1.1.js', 'authctrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/taxPayerDashboardCtrl1.0.js', 'taxPayerDashboardCtrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/contactsctrl1.0.js', 'contactsctrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/searchtpCtrl1.0.js', 'searchtp', function(){
+$script('//static.gst.gov.in/uiassets/js/services/actsrulesctrl1.1.js', 'actsrulesctrl', function() {
+$script('//static.gst.gov.in/uiassets/js/services/holidaylistctrlpre1.1.js', 'holidaylistCtrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/notificationsctrlpre1.1.js', 'notificationsctrlpre', function(){
+$script('//static.gst.gov.in/uiassets/js/services/listoftaxpayerprectrl1.1.js', 'listoftaxpayerprectrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/grievancectrlpre1.1.js', 'grievancectrlpre', function(){
+$script('//static.gst.gov.in/uiassets/js/services/officeaddress1.0.js', 'officeaddress', function(){
+$script('//static.gst.gov.in/uiassets/js/services/feedbackprectrl.js', 'feedbackprectrl', function(){
+$script('//static.gst.gov.in/uiassets/js/services/errorDescription.js', 'errorDescription', function(){
+$script('//static.gst.gov.in/uiassets/javascripts/services/advisories.js', 'advisories', function(){
+$script('//static.gst.gov.in/uiassets/js/services/trackApplicationStatus.js', 'trackApplicationStatus', function(){
+angular.bootstrap(document, ['myApp']);
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+});
+</script>
+</body>
+</html>

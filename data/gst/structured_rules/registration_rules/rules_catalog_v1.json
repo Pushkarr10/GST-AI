@@ -1,0 +1,25 @@
+{
+  "catalog_id": "gst_mh_apob_rules_v1",
+  "version": "1.0.0-provisional",
+  "domain": "gst",
+  "jurisdiction": "IN-MH",
+  "effective_from": "2026-11-01",
+  "notes": "Ordered deterministic rule catalog. Zero rules are marked expert_approved in this release.",
+  "rules": [
+    {"order": 10, "rule_id": "GST-REG-001", "name": "Active Regular Registration Check", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-CGST-ACT-2017-S28"]},
+    {"order": 20, "rule_id": "GST-REG-002", "name": "Special Regime / Excluded Category Check (SEZ, Rule 14A, Rule 14B)", "rule_basis": "confirmed_legal_requirement", "review_status": "pending_expert_review", "sources": ["SRC-CGST-ACT-2017-S25", "SRC-CBIC-NOTIF-18-2025-CT", "SRC-CBIC-NOTIF-05-2026-CT"]},
+    {"order": 30, "rule_id": "GST-REG-003", "name": "Single-Warehouse Scope & Pending Amendment Guard", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-GST-PORTAL-MAN-AMEND-CORE"]},
+    {"order": 40, "rule_id": "GST-STA-001", "name": "Maharashtra GSTIN State Code Check (Prefix 27)", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-CGST-ACT-2017-S25"]},
+    {"order": 50, "rule_id": "GST-STA-002", "name": "Warehouse State Verification (Never Infer from PIN Alone)", "rule_basis": "confirmed_legal_requirement", "review_status": "pending_expert_review", "sources": ["SRC-CGST-ACT-2017-S25", "SRC-CGST-ACT-2017-S2"]},
+    {"order": 60, "rule_id": "GST-LOC-001", "name": "Principal Place Replacement Exclusion", "rule_basis": "provisional_interpretation", "review_status": "pending_expert_review", "sources": ["SRC-CBIC-NOTIF-05-2026-CT", "SRC-GSTN-ADV-686-2026"]},
+    {"order": 70, "rule_id": "GST-LOC-002", "name": "Duplicate Location Check (PPoB / Existing APoB)", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-CGST-ACT-2017-S28"]},
+    {"order": 80, "rule_id": "GST-CON-001", "name": "Unresolved Spoken/Document Fact Conflicts", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": []},
+    {"order": 90, "rule_id": "GST-ADD-001", "name": "Warehouse Address Completeness", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-GST-FORM-REG-14", "SRC-GST-PORTAL-FAQ-REG-AMEND"]},
+    {"order": 100, "rule_id": "GST-ADD-002", "name": "Cross-Document Address Consistency", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-GST-FORM-REG-14"]},
+    {"order": 110, "rule_id": "GST-PRM-001", "name": "Possession Type & Coworking Review", "rule_basis": "provisional_interpretation", "review_status": "pending_expert_review", "sources": ["SRC-GST-FORM-REG-01", "SRC-CBIC-INSTR-03-2025-GST"]},
+    {"order": 120, "rule_id": "GST-PRM-002", "name": "Lease Validity Window Check (Expired / Future Start)", "rule_basis": "engineering_safety_rule", "review_status": "pending_expert_review", "sources": ["SRC-CBIC-INSTR-03-2025-GST"]},
+    {"order": 130, "rule_id": "GST-PRM-003", "name": "Owner / Lessor Identity Consistency", "rule_basis": "engineering_safety_rule", "review_status": "machine_researched", "sources": ["SRC-CBIC-INSTR-03-2025-GST"]},
+    {"order": 140, "rule_id": "GST-PRM-004", "name": "Supporting Premises Evidence Presence", "rule_basis": "provisional_interpretation", "review_status": "pending_expert_review", "sources": ["SRC-CBIC-INSTR-03-2025-GST", "SRC-GST-FORM-REG-01", "SRC-GST-PORTAL-FAQ-REG-AMEND"]},
+    {"order": 150, "rule_id": "GST-TIM-001", "name": "15-Day Amendment Timeline & Change Date Check", "rule_basis": "unresolved_legal_question", "review_status": "pending_expert_review", "sources": ["SRC-CBIC-NOTIF-05-2026-CT", "SRC-CGST-RULES-2017-R19-PRE2026"]}
+  ]
+}

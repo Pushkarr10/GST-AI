@@ -1,0 +1,94 @@
+{
+  "attempts": [
+    {
+      "source_id": "SRC-GSTN-ADV-686-2026",
+      "url": "https://services.gst.gov.in/services/advisoryandreleases/read/686",
+      "attempted_at": "2026-12-25T15:17:14.136010+00:00",
+      "saved": true,
+      "http_status": 200,
+      "final_url": "https://services.gst.gov.in/services/advisoryandreleases/read/686",
+      "content_type": "text/html;charset=UTF-8",
+      "validation": "ok_html",
+      "local_path": "data/gst/legal_knowledge/raw/SRC-GSTN-ADV-686-2026.html",
+      "bytes": 7825,
+      "sha256": "60fb94c5abb77ff85b1850ad4d6003fadb80450b722e96b1baa134eac5c4f64b"
+    },
+    {
+      "source_id": "SRC-GST-PORTAL-MAN-AMEND-CORE",
+      "url": "https://tutorial.gst.gov.in/userguide/registration/index.htm",
+      "attempted_at": "2026-12-25T15:17:14.660052+00:00",
+      "saved": true,
+      "http_status": 200,
+      "final_url": "https://tutorial.gst.gov.in/userguide/registration/index.htm",
+      "content_type": "text/html",
+      "validation": "ok_html",
+      "local_path": "data/gst/legal_knowledge/raw/SRC-GST-PORTAL-MAN-AMEND-CORE.html",
+      "bytes": 33174,
+      "sha256": "8de137548ac3b36a5d28dfd6a9819c830d4e9b5cb850cfee2e2af69273b5ed23"
+    },
+    {
+      "source_id": "SRC-GST-PORTAL-FAQ-REG-AMEND",
+      "url": "https://www.gst.gov.in/help/faq",
+      "attempted_at": "2026-12-25T15:17:15.373222+00:00",
+      "saved": false,
+      "http_status": 404,
+      "final_url": "https://www.gst.gov.in/help/faq",
+      "content_type": "text/html;charset=UTF-8",
+      "reason": "http_status_404"
+    },
+    {
+      "source_id": "SRC-CGST-ACT-2017-S2",
+      "url": "https://www.indiacode.nic.in/handle/123456789/15689",
+      "attempted_at": "2026-12-25T15:17:15.978518+00:00",
+      "saved": true,
+      "http_status": 200,
+      "final_url": "https://indiacode.gov.in",
+      "content_type": "text/html; charset=UTF-8",
+      "validation": "ok_html",
+      "local_path": "data/gst/legal_knowledge/raw/SRC-CGST-ACT-2017-indiacode.html",
+      "bytes": 6818,
+      "sha256": "8940c46598cfde67010c2c2a292339340c6a008245b0217220b5ca2c08239b1f"
+    },
+    {
+      "source_id": "SRC-CGST-RULES-2017-R8-R10",
+      "url": "https://www.cbic.gov.in/entities/cbic-content-mst/MjE0MjE%3D",
+      "attempted_at": "2026-12-25T15:17:16.730451+00:00",
+      "saved": false,
+      "reason": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    {
+      "source_id": "SRC-CGST-ACT-2017-S25",
+      "url": "https://www.cbic.gov.in/entities/cbic-content-mst/MjE0MjA%3D",
+      "attempted_at": "2026-12-25T15:17:17.012478+00:00",
+      "saved": false,
+      "reason": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    {
+      "source_id": "SRC-CBIC-TAXINFO-HOME",
+      "url": "https://taxinformation.cbic.gov.in/",
+      "attempted_at": "2026-12-25T15:17:17.325109+00:00",
+      "saved": false,
+      "reason": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    {
+      "source_id": "SRC-EGAZETTE-CHECK",
+      "url": "https://egazette.gov.in/",
+      "attempted_at": "2026-12-25T15:17:17.733254+00:00",
+      "saved": false,
+      "reason": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)"
+    },
+    {
+      "source_id": "SRC-MH-SGST-ACT-RULES",
+      "url": "https://mahagst.gov.in/en",
+      "attempted_at": "2026-12-25T15:17:19.052084+00:00",
+      "saved": true,
+      "http_status": 200,
+      "final_url": "https://www.mahagst.gov.in/en",
+      "content_type": "text/html; charset=UTF-8",
+      "validation": "ok_html",
+      "local_path": "data/gst/legal_knowledge/raw/SRC-MH-SGST-mahagst.html",
+      "bytes": 143429,
+      "sha256": "ae601b24687884713514232b48c6cbd4de8d0bc0c1702aa0757a1285c8258232"
+    }
+  ]
+}

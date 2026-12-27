@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  offline-verify:
+    name: Offline Tests, Types, Lint & Smoke (SQLite + Mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run pytest (offline / non-postgres)
+        run: pytest -v -m "not postgres"
+      - name: Run smoke test
+        run: python scripts/smoke_test.py
+      - name: Run GST foundation evaluation (when synthetic dataset is present)
+        run: |
+          if [ -d "data/gst/synthetic_cases/case_definitions" ]; then
+            python scripts/evaluate_gst_foundation.py
+          else
+            echo "SKIPPED: data/gst/synthetic_cases/ not present yet (add manually later)."
+          fi
+      - name: Run mypy type checks
+        run: mypy backend/app domain_packs/gst
+      - name: Run ruff lint check (informational on initial baseline)
+        continue-on-error: true
+        run: ruff check backend domain_packs scripts
+
+  postgres-pgvector:
+    name: Live PostgreSQL 16 + pgvector Integration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_pass
+          POSTGRES_DB: compliance_verify
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U test_user -d compliance_verify"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_URL: postgresql+psycopg://test_user:test_pass@localhost:5432/compliance_verify
+      TEST_POSTGRES_URL: postgresql+psycopg://test_user:test_pass@localhost:5432/compliance_verify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run Alembic migrations (0001 -> 0002)
+        working-directory: backend
+        run: alembic upgrade head
+      - name: Run live PostgreSQL + pgvector tests
+        run: pytest -v -m postgres

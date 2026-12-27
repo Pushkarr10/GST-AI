@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Local persistent data (never commit user uploads, DB volumes, or model weights)
+storage/uploads/*
+storage/processed/*
+storage/generated/*
+!storage/uploads/.gitkeep
+!storage/processed/.gitkeep
+!storage/generated/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+ollama_data/
+
+# Model weights & caches
+models/
+.cache/
+*.bin
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Delivery / validation archives (keep out of Git)
+DELIVERY_FOR_VALIDATION/
+GIT_READY_REPO/
+*.zip
+
+# Mock / synthetic datasets & eval outputs (kept local/separate; add manually later)
+data/gst/synthetic_cases/
+data/gst/evaluation/
