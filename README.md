@@ -4,7 +4,7 @@ Reusable, domain-independent AI infrastructure for a voice-first Government Inte
 
 This repository deliberately separates:
 
-- **Layer A (`backend/app/`)**: Common AI infrastructure (providers, PostgreSQL + pgvector persistence, document processing, OCR, chunking, hybrid RAG with RRF, citations, structured extraction with provenance, decoupled STT/TTS interfaces, case/conversation persistence, validated workflow engine, audit trail, FastAPI API).
+- **Layer A ( `backend/app/`)**: Common AI infrastructure (providers, PostgreSQL + pgvector persistence, document processing, OCR, chunking, hybrid RAG with RRF, citations, structured extraction with provenance, decoupled STT/TTS interfaces, case/conversation persistence, validated workflow engine, audit trail, FastAPI API).
 - **Layer B (`domain_packs/`)**: Pluggable compliance domain packs (`domain_packs/gst/` is a minimal **scaffold** demonstrating the contract — production GST rules and workflows are intentionally not yet implemented).
 
 ## Architectural Status (Honest Snapshot)
